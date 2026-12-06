@@ -1,0 +1,48 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+
+import { DriversService } from './drivers.service.js';
+import { CreateDriverDto } from './dto/create-driver.dto.js';
+import { UpdateDriverDto } from './dto/update-driver.dto.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+
+@Controller('drivers')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('SYSTEM_ADMIN')
+export class DriversController {
+  constructor(
+    private readonly driversService: DriversService,
+  ) {}
+
+  @Post()
+  create(@Body() dto: CreateDriverDto) {
+    return this.driversService.create(dto);
+  }
+
+  @Get()
+  findAll() {
+    return this.driversService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.driversService.findOne(id);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateDriverDto,
+  ) {
+    return this.driversService.update(id, dto);
+  }
+}
