@@ -1,13 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
-/**
- * Mock data for the landing page demo.
- * TODO: replace with real calls once the API client exists, e.g.
- *   GET /routes            -> routes with stages
- *   GET /fare-reports/stats?routeId=&originStageId=&destinationStageId=
- * Remember Prisma Decimal values arrive as strings, so parse before formatting.
- */
+
 type Stage = { id: string; name: string };
 type RouteData = { id: string; name: string; stages: Stage[] };
 

@@ -3,13 +3,8 @@ import { Bus, Flag, Receipt, ShieldCheck, Building2, BarChart3 } from "lucide-re
 import FareChecker from "../components/landing/FareChecker";
 import ThemeToggle from "../components/ThemeToggle";
 
-const BRAND = "MtaaMove"; // TODO: your project name
+const BRAND = "MtaaMove"; 
 
-/**
- * Drop your own photos into /public/images and fill these in
- * (e.g. "/images/hero.jpg"). Empty strings render a gradient placeholder.
- * Use photos you own or that are licensed for reuse.
- */
 const IMAGES = {
   hero: "https://res.cloudinary.com/t6ziwlkp/image/upload/v1796629259/__5_nd5dol.jpg",
   story: "https://res.cloudinary.com/t6ziwlkp/image/upload/v1796589649/MOOD_Nganya_Kenya_pbh1ne.jpg",
@@ -25,7 +20,7 @@ const features = [
   { icon: BarChart3, title: "Admin oversight", body: "Fare trends and complaint patterns across routes and SACCOs." },
 ];
 
-// TODO: replace with real counts from your API (e.g. GET /stats)
+
 const stats = [
   { value: "120+", label: "Routes mapped" },
   { value: "800+", label: "Stages listed" },
@@ -39,7 +34,7 @@ function Photo({ src, alt, className = "" }: { src: string; alt: string; classNa
     <div
       role="img"
       aria-label={alt}
-      className={`flex items-center justify-center bg-gradient-to-br from-brand-700 via-brand-600 to-accent-500 text-white/40 ${className}`}
+      className={`flex items-center justify-center bg-linear-to-br from-brand-700 via-brand-600 to-accent-500 text-white/40 ${className}`}
     >
       <Bus size={64} />
     </div>
@@ -52,7 +47,7 @@ export default function LandingPage() {
       {/* HERO */}
       <section className="relative isolate flex min-h-[92vh] flex-col text-white">
         <Photo src={IMAGES.hero} alt="A decorated matatu at a Nairobi stage" className="absolute inset-0 -z-10 h-full w-full" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/80" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink/70 via-ink/40 to-ink/80" />
 
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
@@ -106,7 +101,7 @@ export default function LandingPage() {
 
       {/* STORY */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 md:grid-cols-2">
-        <Photo src={IMAGES.story} alt="Passengers boarding at a stage" className="aspect-[4/5] w-full rounded-3xl" />
+        <Photo src={IMAGES.story} alt="Passengers boarding at a stage" className="aspect-4/5 w-full rounded-3xl" />
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-link">More than an app</p>
           <h2 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
@@ -158,7 +153,7 @@ export default function LandingPage() {
             ))}
           </ul>
         </div>
-        <Photo src={IMAGES.platform} alt="Dashboard overview" className="aspect-[4/5] w-full rounded-3xl" />
+        <Photo src={IMAGES.platform} alt="Dashboard overview" className="aspect-4/5 w-full rounded-3xl" />
       </section>
 
       {/* STATS */}
