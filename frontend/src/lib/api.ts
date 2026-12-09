@@ -1,6 +1,5 @@
 /**
  * Small fetch wrapper for the NestJS API.
- * Set VITE_API_URL in .env (see .env.example).
  */
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 const STORAGE_KEY = "auth";
@@ -71,3 +70,4 @@ export async function api<T>(path: string, { method = "GET", body }: Options = {
   }
   return data as T;
 }
+
