@@ -35,13 +35,28 @@ export class SaccosService {
           'SACCO name, registration number, or email already exists',
         );
       }
-
       throw error;
     }
   }
 
   async findAll() {
     return this.prisma.sacco.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+    });
+  }
+
+  // Public directory: return only approved public-facing fields.
+  async findPublic() {
+    return this.prisma.sacco.findMany({
+      select: {
+        id: true,
+        name: true,
+        phone: true,
+        email: true,
+        address: true,
+      },
       orderBy: {
         name: 'asc',
       },
@@ -79,9 +94,7 @@ export class SaccosService {
           'SACCO name, registration number, or email already exists',
         );
       }
-
       throw error;
     }
   }
 }
-
