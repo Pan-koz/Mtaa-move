@@ -9,8 +9,10 @@ const NAV: Record<UserRole, { to: string; label: string; end?: boolean }[]> = {
   PASSENGER: [
     { to: "/passenger", label: "Dashboard", end: true },
     { to: "/passenger/report-fare", label: "Report a fare" },
+    { to: "/passenger/reports", label: "My reports" },
+    { to: "/passenger/complaints/new", label: "File a complaint" },
+    { to: "/passenger/complaints", label: "My complaints", end: true },
     { to: "/routes", label: "Browse routes" },
-    // TODO next: My reports, File a complaint, My complaints
   ],
   SACCO_ADMIN: [{ to: "/sacco", label: "Dashboard", end: true }],
   SYSTEM_ADMIN: [{ to: "/admin", label: "Dashboard", end: true }],

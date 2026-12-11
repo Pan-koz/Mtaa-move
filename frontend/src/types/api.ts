@@ -43,3 +43,28 @@ export interface CreateFareReportInput {
   amount: number;
   currency?: string;
 }
+
+export type ComplaintType = "OVERCHARGING" | "MISCONDUCT" | "SAFETY" | "OTHER";
+export type ComplaintStatus = "PENDING" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED";
+
+export interface Complaint {
+  id: string;
+  type: ComplaintType;
+  description: string;
+  status: ComplaintStatus;
+  createdAt: string;
+  saccoId?: string | null;
+  routeId?: string | null;
+  vehicleId?: string | null;
+  sacco?: Sacco | null;
+  route?: Route | null;
+  vehicle?: { id: string; plateNumber: string } | null;
+}
+
+export interface CreateComplaintInput {
+  type: ComplaintType;
+  description: string;
+  saccoId?: string;
+  routeId?: string;
+  vehicleId?: string;
+}

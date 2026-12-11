@@ -1,5 +1,12 @@
 import { api } from "./api";
-import type { CreateFareReportInput, FareReport, Route, Sacco } from "../types/api";
+import type {
+  Complaint,
+  CreateComplaintInput,
+  CreateFareReportInput,
+  FareReport,
+  Route,
+  Sacco,
+} from "../types/api";
 
 /**
  * ASSUMED endpoints (REST conventions). If your controllers differ,
@@ -16,8 +23,18 @@ export const saccosApi = {
 
 export const fareReportsApi = {
   list: (params: { routeId?: string } = {}) => {
-    const qs = params.routeId ? `?routeId=${encodeURIComponent(params.routeId)}` : "";
+    const qs = params.routeId
+      ? `?routeId=${encodeURIComponent(params.routeId)}`
+      : "";
     return api<FareReport[]>(`/fare-reports${qs}`);
   },
-  create: (input: CreateFareReportInput) => api<FareReport>("/fare-reports", { method: "POST", body: input }),
+  mine: () => api<FareReport[]>("/fare-reports/mine"),
+  create: (input: CreateFareReportInput) =>
+    api<FareReport>("/fare-reports", { method: "POST", body: input }),
+};
+
+export const complaintsApi = {
+  mine: () => api<Complaint[]>("/complaints/mine"),
+  create: (input: CreateComplaintInput) =>
+    api<Complaint>("/complaints", { method: "POST", body: input }),
 };
