@@ -137,8 +137,7 @@ export interface CreateStageInput {
 export interface CreateUserInput {
   fullName: string;
   email: string;
-  phone?: string;
+  phone: string;
   password: string;
-  role: "PASSENGER" | "SACCO_ADMIN" | "SYSTEM_ADMIN";
-  saccoId?: string;
+  saccoId: string;
 }

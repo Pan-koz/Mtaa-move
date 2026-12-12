@@ -32,31 +32,21 @@ import type {
 export const routesApi = {
   list: () => api<Route[]>("/routes"),
   get: (id: string) => api<Route>(`/routes/${id}`),
-  create: (input: CreateRouteInput) =>
-    api<Route>("/routes", { method: "POST", body: input }),
-  update: (id: string, input: UpdateRouteInput) =>
-    api<Route>(`/routes/${id}`, { method: "PATCH", body: input }),
-  addStage: (routeId: string, input: CreateStageInput) =>
-    api<Stage>(`/routes/${routeId}/stages`, { method: "POST", body: input }),
+  create: (input: CreateRouteInput) => api<Route>("/routes", { method: "POST", body: input }),
+  update: (id: string, input: UpdateRouteInput) => api<Route>(`/routes/${id}`, { method: "PATCH", body: input }),
+  addStage: (routeId: string, input: CreateStageInput) => api<Stage>(`/routes/${routeId}/stages`, { method: "POST", body: input }),
 };
 
 export const saccosApi = {
-  // Public SACCO directory
   list: () => api<Sacco[]>("/saccos/directory"),
-
-  // Full SACCO listing for system administrators
-  listAdmin: () => api<Sacco[]>("/saccos"),
-
   create: (input: CreateSaccoInput) =>
     api<Sacco>("/saccos", { method: "POST", body: input }),
-
   update: (id: string, input: UpdateSaccoInput) =>
     api<Sacco>(`/saccos/${id}`, { method: "PATCH", body: input }),
 };
 
 export const usersApi = {
-  create: (input: CreateUserInput) =>
-    api<AuthUser>("/users", { method: "POST", body: input }),
+  create: (input: CreateUserInput) => api<AuthUser>("/auth/create-sacco-admin", { method: "POST", body: input }),
 };
 
 export const fareReportsApi = {
@@ -67,7 +57,7 @@ export const fareReportsApi = {
   route: (
     routeId: string,
     originStageId: string,
-    destinationStageId: string,
+    destinationStageId: string
   ) => {
     const params = new URLSearchParams({
       originStageId,
@@ -75,7 +65,7 @@ export const fareReportsApi = {
     });
 
     return api<FareReport[]>(
-      `/fare-reports/route/${encodeURIComponent(routeId)}?${params.toString()}`,
+      `/fare-reports/route/${encodeURIComponent(routeId)}?${params.toString()}`
     );
   },
 
@@ -97,7 +87,7 @@ export const complaintsApi = {
   list: () => api<Complaint[]>("/complaints"),
 
   updateStatus: (id: string, status: ComplaintStatus) =>
-    api<Complaint>(`/complaints/${id}/status`, {
+    api<Complaint>(`/complaints/${id}`, {
       method: "PATCH",
       body: { status },
     }),
@@ -107,19 +97,13 @@ export const complaintsApi = {
 };
 
 export const vehiclesApi = {
-  list: (saccoId: string) =>
-    api<Vehicle[]>(`/vehicles?saccoId=${encodeURIComponent(saccoId)}`),
-  create: (input: CreateVehicleInput) =>
-    api<Vehicle>("/vehicles", { method: "POST", body: input }),
-  update: (id: string, input: UpdateVehicleInput) =>
-    api<Vehicle>(`/vehicles/${id}`, { method: "PATCH", body: input }),
+  list: (saccoId: string) => api<Vehicle[]>(`/vehicles?saccoId=${encodeURIComponent(saccoId)}`),
+  create: (input: CreateVehicleInput) => api<Vehicle>("/vehicles", { method: "POST", body: input }),
+  update: (id: string, input: UpdateVehicleInput) => api<Vehicle>(`/vehicles/${id}`, { method: "PATCH", body: input }),
 };
 
 export const driversApi = {
-  list: (saccoId: string) =>
-    api<Driver[]>(`/drivers?saccoId=${encodeURIComponent(saccoId)}`),
-  create: (input: CreateDriverInput) =>
-    api<Driver>("/drivers", { method: "POST", body: input }),
-  update: (id: string, input: UpdateDriverInput) =>
-    api<Driver>(`/drivers/${id}`, { method: "PATCH", body: input }),
+  list: (saccoId: string) => api<Driver[]>(`/drivers?saccoId=${encodeURIComponent(saccoId)}`),
+  create: (input: CreateDriverInput) => api<Driver>("/drivers", { method: "POST", body: input }),
+  update: (id: string, input: UpdateDriverInput) => api<Driver>(`/drivers/${id}`, { method: "PATCH", body: input }),
 };
