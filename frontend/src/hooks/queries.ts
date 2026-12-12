@@ -34,8 +34,8 @@ export const useRoute = (id?: string) =>
 
 export const useSaccos = () => useQuery({ queryKey: ["saccos"], queryFn: saccosApi.list });
 
-export const useFareReports = (params: { routeId?: string } = {}) =>
-  useQuery({ queryKey: ["fare-reports", params], queryFn: () => fareReportsApi.list(params) });
+export const useFareReports = (params: { routeId?: string } = {}, enabled = true) =>
+  useQuery({ queryKey: ["fare-reports", params], queryFn: () => fareReportsApi.list(params), enabled });
 
 export const useMyFareReports = () => useQuery({ queryKey: ["fare-reports", "mine"], queryFn: fareReportsApi.mine });
 
