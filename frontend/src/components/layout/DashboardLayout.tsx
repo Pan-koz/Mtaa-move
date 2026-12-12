@@ -20,12 +20,18 @@ const NAV: Record<UserRole, { to: string; label: string; end?: boolean }[]> = {
     { to: "/sacco/drivers", label: "Drivers" },
     { to: "/sacco/complaints", label: "Complaints" },
   ],
-  SYSTEM_ADMIN: [{ to: "/admin", label: "Dashboard", end: true }],
+   SYSTEM_ADMIN: [
+    { to: "/admin", label: "Dashboard", end: true },
+    { to: "/admin/saccos", label: "SACCOs" },
+    { to: "/admin/routes", label: "Routes" },
+    { to: "/admin/complaints", label: "Complaints" },
+    { to: "/admin/analytics", label: "Analytics" },
+  ],
 };
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
-  if (!user) return null; // ProtectedRoute guarantees a user; this satisfies TypeScript
+  if (!user) return null; // ProtectedRoute guarantees a user; 
 
   return (
     <div className="min-h-screen bg-surface text-fg">

@@ -1,3 +1,13 @@
+import type {
+  CreateRouteInput,
+  CreateSaccoInput,
+  CreateStageInput,
+  CreateUserInput,
+  Stage,
+  UpdateRouteInput,
+  UpdateSaccoInput,
+} from "../types/api";
+import type { AuthUser } from "../types/auth";
 import { api } from "./api";
 import type {
   Complaint,
@@ -22,10 +32,20 @@ import type {
 export const routesApi = {
   list: () => api<Route[]>("/routes"),
   get: (id: string) => api<Route>(`/routes/${id}`),
+  create: (input: CreateRouteInput) => api<Route>("/routes", { method: "POST", body: input }),
+  update: (id: string, input: UpdateRouteInput) => api<Route>(`/routes/${id}`, { method: "PATCH", body: input }),
+  addStage: (routeId: string, input: CreateStageInput) => api<Stage>(`/routes/${routeId}/stages`, { method: "POST", body: input }),
 };
 
 export const saccosApi = {
   list: () => api<Sacco[]>("/saccos"),
+  create: (input: CreateSaccoInput) => api<Sacco>("/saccos", { method: "POST", body: input }),
+  update: (id: string, input: UpdateSaccoInput) => api<Sacco>(`/saccos/${id}`, { method: "PATCH", body: input }),
+};
+
+/** Assumed: system admins can create users with a role and saccoId. */
+export const usersApi = {
+  create: (input: CreateUserInput) => api<AuthUser>("/users", { method: "POST", body: input }),
 };
 
 export const fareReportsApi = {

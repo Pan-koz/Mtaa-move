@@ -111,3 +111,34 @@ export interface CreateDriverInput {
   vehicleId?: string;
 }
 export type UpdateDriverInput = Partial<Omit<CreateDriverInput, "saccoId">>;
+
+export interface CreateSaccoInput {
+  name: string;
+  registrationNumber?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+}
+export type UpdateSaccoInput = Partial<CreateSaccoInput>;
+
+export interface CreateRouteInput {
+  name: string;
+  code?: string;
+  description?: string;
+}
+export type UpdateRouteInput = Partial<CreateRouteInput>;
+
+export interface CreateStageInput {
+  name: string;
+  sequence: number;
+  description?: string;
+}
+
+export interface CreateUserInput {
+  fullName: string;
+  email: string;
+  phone?: string;
+  password: string;
+  role: "PASSENGER" | "SACCO_ADMIN" | "SYSTEM_ADMIN";
+  saccoId?: string;
+}

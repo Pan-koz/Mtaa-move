@@ -10,7 +10,10 @@ import type { ComplaintStatus } from "../../types/api";
 
 const STATUSES = Object.keys(STATUS_LABEL) as ComplaintStatus[];
 
-export default function SaccoComplaintsPage() {
+export default function SaccoComplaintsPage({
+  title = "Complaints",
+  subtitle = "Complaints raised against your SACCO.",
+}: { title?: string; subtitle?: string }) {
   const { data, isPending, error, refetch } = useSaccoComplaints();
   const update = useUpdateComplaintStatus();
   const [filter, setFilter] = useState<ComplaintStatus | "ALL">("ALL");
@@ -20,8 +23,8 @@ export default function SaccoComplaintsPage() {
   return (
     <>
       <PageHeader
-        title="Complaints"
-        subtitle="Complaints raised against your SACCO."
+        title={title}
+        subtitle={subtitle}
         action={
           <select aria-label="Filter by status" className={`${inputClass} w-auto`} value={filter} onChange={(e) => setFilter(e.target.value as ComplaintStatus | "ALL")}>
             <option value="ALL">All statuses</option>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ChangeEvent, type ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -23,18 +23,25 @@ export function PasswordField({
   label,
   error,
   registration,
+  value,
+  onChange,
   autoComplete,
 }: {
   label: string;
   error?: string;
-  registration: UseFormRegisterReturn;
+  /** Use with react-hook-form: registration={register("password")} */
+  registration?: UseFormRegisterReturn;
+  /** Or use as a controlled input: value + onChange */
+  value?: string;
+  onChange?: (value: string) => void;
   autoComplete: string;
 }) {
   const [show, setShow] = useState(false);
+  const bound = onChange ? { value: value ?? "", onChange: (e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value) } : {};
   return (
     <Field label={label} error={error}>
       <div className="relative">
-        <input type={show ? "text" : "password"} autoComplete={autoComplete} className={`${inputClass} pr-11`} {...registration} />
+        <input type={show ? "text" : "password"} autoComplete={autoComplete} className={`${inputClass} pr-11`} {...registration} {...bound} />
         <button
           type="button"
           onClick={() => setShow((s) => !s)}

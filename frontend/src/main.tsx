@@ -17,7 +17,10 @@ import ReportFarePage from "./pages/passenger/ReportFarePage";
 import MyReportsPage from "./pages/passenger/MyReportsPage";
 import FileComplaintPage from "./pages/passenger/FileComplaintPage";
 import MyComplaintsPage from "./pages/passenger/MyComplaintsPage";
-import DashboardPlaceholder from "./pages/DashboardPlaceholder";
+import AdminHome from "./pages/admin/AdminHome";
+import AdminSaccosPage from "./pages/admin/AdminSaccosPage";
+import AdminRoutesPage from "./pages/admin/AdminRoutesPage";
+import AdminAnalyticsPage from "./pages/admin/AdminAnalyticsPage";
 import SaccosPage from "./pages/SaccosPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SaccoOnly from "./pages/sacco/SaccoOnly";
@@ -25,6 +28,7 @@ import SaccoHome from "./pages/sacco/SaccoHome";
 import VehiclesPage from "./pages/sacco/VehiclesPage";
 import DriversPage from "./pages/sacco/DriversPage";
 import SaccoComplaintsPage from "./pages/sacco/SaccoComplaintsPage";
+
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -60,7 +64,14 @@ createRoot(document.getElementById("root")!).render(
               </Route>
             </Route>
 
-            <Route path="/admin" element={<ProtectedRoute roles={["SYSTEM_ADMIN"]}><DashboardPlaceholder title="Admin" /></ProtectedRoute>} />
+            {/*System admin */}    
+             <Route path="/admin" element={<ProtectedRoute roles={["SYSTEM_ADMIN"]}><DashboardLayout /></ProtectedRoute>}>
+              <Route index element={<AdminHome />} />
+              <Route path="saccos" element={<AdminSaccosPage />} />
+              <Route path="routes" element={<AdminRoutesPage />} />
+              <Route path="complaints" element={<SaccoComplaintsPage title="All complaints" subtitle="Complaints from passengers across every SACCO." />} />
+              <Route path="analytics" element={<AdminAnalyticsPage />} />
+            </Route>
              <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </AuthProvider>

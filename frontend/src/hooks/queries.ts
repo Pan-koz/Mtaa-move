@@ -1,3 +1,16 @@
+import type {
+  CreateRouteInput,
+  CreateSaccoInput,
+  CreateStageInput,
+  CreateUserInput,
+  Route,
+  Sacco,
+  Stage,
+  UpdateRouteInput,
+  UpdateSaccoInput,
+} from "../types/api";
+import type { AuthUser } from "../types/auth";
+import { routesApi as adminRoutesApi, saccosApi as adminSaccosApi, usersApi } from "../lib/services";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { complaintsApi, driversApi, fareReportsApi, routesApi, saccosApi, vehiclesApi } from "../lib/services";
 import type {
@@ -92,3 +105,47 @@ export function useUpdateComplaintStatus() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["complaints"] }),
   });
 }
+
+// ---- System admin ----
+export function useCreateSacco() {
+  const qc = useQueryClient();
+  return useMutation<Sacco, Error, CreateSaccoInput>({
+    mutationFn: adminSaccosApi.create,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["saccos"] }),
+  });
+}
+
+export function useUpdateSacco() {
+  const qc = useQueryClient();
+  return useMutation<Sacco, Error, { id: string; input: UpdateSaccoInput }>({
+    mutationFn: ({ id, input }) => adminSaccosApi.update(id, input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["saccos"] }),
+  });
+}
+
+export function useCreateRoute() {
+  const qc = useQueryClient();
+  return useMutation<Route, Error, CreateRouteInput>({
+    mutationFn: adminRoutesApi.create,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["routes"] }),
+  });
+}
+
+export function useUpdateRoute() {
+  const qc = useQueryClient();
+  return useMutation<Route, Error, { id: string; input: UpdateRouteInput }>({
+    mutationFn: ({ id, input }) => adminRoutesApi.update(id, input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["routes"] }),
+  });
+}
+
+export function useAddStage() {
+  const qc = useQueryClient();
+  return useMutation<Stage, Error, { routeId: string; input: CreateStageInput }>({
+    mutationFn: ({ routeId, input }) => adminRoutesApi.addStage(routeId, input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["routes"] }),
+  });
+}
+
+export const useCreateUser = () =>
+  useMutation<AuthUser, Error, CreateUserInput>({ mutationFn: usersApi.create });
