@@ -29,6 +29,11 @@ export class FareReportsController {
     private readonly fareReportsService: FareReportsService,
   ) {}
 
+  @Get()
+  findAll() {
+    return this.fareReportsService.findAll();
+  }
+
   @UseGuards(JwtAuthGuard)
   @Post()
   create(

@@ -75,6 +75,50 @@ export class FareReportsService {
     });
   }
 
+  async findAll() {
+    return this.prisma.fareReport.findMany({
+      select: {
+        id: true,
+        amount: true,
+        currency: true,
+        routeId: true,
+        originStageId: true,
+        destinationStageId: true,
+        reportedAt: true,
+        createdAt: true,
+        route: {
+          select: {
+            id: true,
+            name: true,
+            code: true,
+            description: true,
+          },
+        },
+        originStage: {
+          select: {
+            id: true,
+            name: true,
+            sequence: true,
+            description: true,
+            routeId: true,
+          },
+        },
+        destinationStage: {
+          select: {
+            id: true,
+            name: true,
+            sequence: true,
+            description: true,
+            routeId: true,
+          },
+        },
+      },
+      orderBy: {
+        reportedAt: 'desc',
+      },
+    });
+  }
+
   async findByRoute(
     routeId: string,
     originStageId: string,

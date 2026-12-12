@@ -31,6 +31,16 @@ export class AuthService {
     };
   }
 
+  async createSaccoAdmin(dto: {
+    fullName: string;
+    email: string;
+    phone: string;
+    password: string;
+    saccoId: string;
+  }) {
+    return this.usersService.createSaccoAdmin(dto);
+  }
+
   async login(dto: LoginDto) {
     const user = await this.usersService.findByEmail(dto.email);
 
