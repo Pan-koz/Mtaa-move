@@ -38,31 +38,62 @@ export const routesApi = {
 };
 
 export const saccosApi = {
-  list: () => api<Sacco[]>("/saccos"),
-  create: (input: CreateSaccoInput) => api<Sacco>("/saccos", { method: "POST", body: input }),
-  update: (id: string, input: UpdateSaccoInput) => api<Sacco>(`/saccos/${id}`, { method: "PATCH", body: input }),
+  list: () => api<Sacco[]>("/saccos/directory"),
+  create: (input: CreateSaccoInput) =>
+    api<Sacco>("/saccos", { method: "POST", body: input }),
+  update: (id: string, input: UpdateSaccoInput) =>
+    api<Sacco>(`/saccos/${id}`, { method: "PATCH", body: input }),
 };
 
-/** Assumed: system admins can create users with a role and saccoId. */
 export const usersApi = {
   create: (input: CreateUserInput) => api<AuthUser>("/users", { method: "POST", body: input }),
 };
 
 export const fareReportsApi = {
-  list: (params: { routeId?: string } = {}) => {
-    const qs = params.routeId ? `?routeId=${encodeURIComponent(params.routeId)}` : "";
-    return api<FareReport[]>(`/fare-reports${qs}`);
+  // Fetch all fare reports (landing page and admin dashboards)
+  list: () => api<FareReport[]>("/fare-reports"),
+
+  // Fetch fare reports for a specific route and stage pair
+  route: (
+    routeId: string,
+    originStageId: string,
+    destinationStageId: string
+  ) => {
+    const params = new URLSearchParams({
+      originStageId,
+      destinationStageId,
+    });
+
+    return api<FareReport[]>(
+      `/fare-reports/route/${encodeURIComponent(routeId)}?${params.toString()}`
+    );
   },
-  mine: () => api<FareReport[]>("/fare-reports/mine"),
-  create: (input: CreateFareReportInput) => api<FareReport>("/fare-reports", { method: "POST", body: input }),
+
+  // Fetch reports submitted by the authenticated passenger
+  mine: () => api<FareReport[]>("/fare-reports/my-reports"),
+
+  // Submit a fare report
+  create: (input: CreateFareReportInput) =>
+    api<FareReport>("/fare-reports", {
+      method: "POST",
+      body: input,
+    }),
 };
 
 export const complaintsApi = {
-  mine: () => api<Complaint[]>("/complaints/mine"),
+  mine: () => api<Complaint[]>("/complaints/my-complaints"),
+
   /** For SACCO admins / system admins. The backend should scope this by role. */
   list: () => api<Complaint[]>("/complaints"),
-  updateStatus: (id: string, status: ComplaintStatus) => api<Complaint>(`/complaints/${id}`, { method: "PATCH", body: { status } }),
-  create: (input: CreateComplaintInput) => api<Complaint>("/complaints", { method: "POST", body: input }),
+
+  updateStatus: (id: string, status: ComplaintStatus) =>
+    api<Complaint>(`/complaints/${id}`, {
+      method: "PATCH",
+      body: { status },
+    }),
+
+  create: (input: CreateComplaintInput) =>
+    api<Complaint>("/complaints", { method: "POST", body: input }),
 };
 
 export const vehiclesApi = {

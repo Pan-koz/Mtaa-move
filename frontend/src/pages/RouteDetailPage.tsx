@@ -4,15 +4,16 @@ import { ArrowLeft } from "lucide-react";
 import PublicLayout from "../components/layout/PublicLayout";
 import StageSelects from "../components/fares/StageSelects";
 import { Empty, ErrorBox, Loading } from "../components/shared/states";
-import { useFareReports, useRoute } from "../hooks/queries";
+import { useRouteFareReports, useRoute } from "../hooks/queries";
 import { fareStats, kes } from "../lib/format";
 
 export default function RouteDetailPage() {
   const { id } = useParams();
   const route = useRoute(id);
-  const reports = useFareReports({ routeId: id });
   const [originId, setOriginId] = useState("");
   const [destId, setDestId] = useState("");
+  const reports = useRouteFareReports(id, originId, destId);
+  
 
   const stages = useMemo(() => [...(route.data?.stages ?? [])].sort((a, b) => a.sequence - b.sequence), [route.data]);
   const stats = originId && destId && reports.data ? fareStats(reports.data, originId, destId) : null;

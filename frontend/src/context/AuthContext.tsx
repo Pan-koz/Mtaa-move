@@ -40,11 +40,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return res.user;
   };
 
-  const register = async (input: RegisterInput) => {
-    await api("/auth/register", { method: "POST", body: input });
-    // Sign the new passenger straight in
-    return login(input.email, input.password);
-  };
+  
+const register = async (input: RegisterInput) => {
+  const res = await api<LoginResponse>("/auth/register", {
+    method: "POST",
+    body: input,
+  });
+
+  authStorage.write({
+    token: res.accessToken,
+    user: res.user,
+  });
+
+  setUser(res.user);
+
+  return res.user;
+};
+
 
   const logout = () => {
     authStorage.clear();

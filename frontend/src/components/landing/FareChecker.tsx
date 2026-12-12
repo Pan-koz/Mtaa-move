@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import StageSelects from "../fares/StageSelects";
 import { Field, inputClass } from "../auth/fields";
-import { useFareReports, useRoute, useRoutes } from "../../hooks/queries";
+import { useRouteFareReports, useRoute, useRoutes } from "../../hooks/queries";
 import { fareStats, kes } from "../../lib/format";
 
 /** Public fare lookup: real routes, stages and crowd-sourced fare reports. */
@@ -13,7 +13,7 @@ export default function FareChecker() {
   const [destId, setDestId] = useState("");
 
   const route = useRoute(routeId || undefined);
-  const reports = useFareReports({ routeId }, !!routeId);
+  const reports = useRouteFareReports(routeId, originId, destId);
 
   const ready = !!routeId && !!originId && !!destId;
   const stats = ready && reports.data ? fareStats(reports.data, originId, destId) : null;
