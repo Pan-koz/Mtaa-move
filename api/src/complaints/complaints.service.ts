@@ -1,6 +1,7 @@
 import {
   Injectable,
   NotFoundException,
+  ForbiddenException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -73,8 +74,26 @@ export class ComplaintsService {
     });
   }
 
-  async findAll() {
+  async findAll(userId: string, role: string) {
+    let where = {};
+
+    if (role === 'SACCO_ADMIN') {
+      const admin = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { saccoId: true },
+      });
+
+      if (!admin?.saccoId) {
+        throw new ForbiddenException(
+          'SACCO administrator is not assigned to a SACCO',
+        );
+      }
+
+      where = { saccoId: admin.saccoId };
+    }
+
     return this.prisma.complaint.findMany({
+      where,
       include: {
         user: {
           select: {

@@ -14,6 +14,7 @@ import { LoginDto } from './dto/login.dto.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 import { Roles } from './decorators/roles.decorator.js';
 import { RolesGuard } from './guards/roles.guard.js';
+import { CreateSaccoAdminDto } from './dto/create-sacco-admin.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -27,6 +28,13 @@ export class AuthController {
   @Post('login')
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('SYSTEM_ADMIN')
+  @Post('create-sacco-admin')
+  createSaccoAdmin(@Body() dto: CreateSaccoAdminDto) {
+    return this.authService.createSaccoAdmin(dto);
   }
 
   // Any authenticated user can access their profile.

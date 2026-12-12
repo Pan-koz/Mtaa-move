@@ -52,10 +52,13 @@ export class ComplaintsController {
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('SYSTEM_ADMIN')
+  @Roles('SYSTEM_ADMIN', 'SACCO_ADMIN')
   @Get()
-  findAll() {
-    return this.complaintsService.findAll();
+  findAll(@Req() req: AuthenticatedRequest) {
+    return this.complaintsService.findAll(
+      req.user.userId,
+      req.user.role,
+    );
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
