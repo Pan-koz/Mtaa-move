@@ -59,16 +59,15 @@ function AdminAccountForm({ sacco, onDone }: { sacco: Sacco; onDone: (email: str
     setError(null);
     if (fullName.trim().length < 2) return setError("Enter the admin's full name.");
     if (!EMAIL.test(email.trim())) return setError("Enter a valid email address.");
-    if (phone.trim() && !isKenyanPhone(phone)) return setError("Use a Kenyan phone number, e.g. 0712 345 678.");
+    if (!phone.trim() || !isKenyanPhone(phone)) return setError("Enter a valid Kenyan phone number, e.g. 0712 345 678.");
     if (password.length < 8) return setError("Password must be at least 8 characters.");
 
     create.mutate(
       {
         fullName: fullName.trim(),
         email: email.trim(),
-        phone: phone.trim() ? normalizeKenyanPhone(phone) : undefined,
+        phone: normalizeKenyanPhone(phone),
         password,
-        role: "SACCO_ADMIN",
         saccoId: sacco.id,
       },
       { onSuccess: () => onDone(email.trim()), onError: (err) => setError(err.message) },
@@ -81,7 +80,7 @@ function AdminAccountForm({ sacco, onDone }: { sacco: Sacco; onDone: (email: str
       <ServerError message={error} />
       <Field label="Full name"><input className={inputClass} value={fullName} onChange={(e) => setFullName(e.target.value)} autoFocus /></Field>
       <Field label="Email"><input type="email" autoComplete="off" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-      <Field label="Phone (optional)"><input type="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} /></Field>
+      <Field label="Phone"><input type="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} required /></Field>
       <PasswordField label="Temporary password" autoComplete="new-password" value={password} onChange={setPassword} />
       <SubmitButton loading={create.isPending}>Create admin account</SubmitButton>
     </form>

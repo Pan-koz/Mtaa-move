@@ -46,7 +46,7 @@ export const saccosApi = {
 };
 
 export const usersApi = {
-  create: (input: CreateUserInput) => api<AuthUser>("/users", { method: "POST", body: input }),
+  create: (input: CreateUserInput) => api<AuthUser>("/auth/create-sacco-admin", { method: "POST", body: input }),
 };
 
 export const fareReportsApi = {
