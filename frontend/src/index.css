@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by adding the "dark" class to <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  PALETTE
+    #191919  ink      near-black (hero overlay, dark sections, footer)
+    #750E21  burgundy (brand-700: stats band, gradient start, hover states)
+    #E3651D  orange   (brand-500: main buttons and highlights)
+    #BED754  lime     (accent: eyebrow labels on dark, gradient end, dark-mode links)
+
+  The brand scale runs light peach -> orange -> burgundy so every shade
+  the components use (50-800) stays on-palette.
+*/
+@theme {
+  --color-brand-50: #fef3eb;
+  --color-brand-100: #fce3d2;
+  --color-brand-200: #f8c6a4;
+  --color-brand-300: #f2a06b;
+  --color-brand-400: #ec8143;
+  --color-brand-500: #e3651d;
+  --color-brand-600: #c4510f; /* darker orange: better contrast with white text */
+  --color-brand-700: #750e21;
+  --color-brand-800: #5c0b1a;
+  --color-accent-500: #bed754;
+  --color-ink: #191919;
+
+  /* Theme-aware tokens: light values here, dark values below */
+  --color-surface: #ffffff; /* page background */
+  --color-card: #ffffff;    /* cards, inputs */
+  --color-fg: #191919;      /* main text */
+  --color-muted: #5b5550;   /* secondary text */
+  --color-line: #e4ddd7;    /* borders */
+  --color-tint: #fdf0e7;    /* soft highlight backgrounds */
+  --color-link: #750e21;    /* brand-coloured text on surface */
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #121212;
+  --color-card: #202020;
+  --color-fg: #f5f1ed;
+  --color-muted: #a8a29e;
+  --color-line: #363636;
+  --color-tint: #2b1f1b;
+  --color-link: #bed754;
+}
