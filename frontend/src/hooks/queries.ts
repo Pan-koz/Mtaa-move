@@ -34,6 +34,13 @@ export const useRoute = (id?: string) =>
 
 export const useSaccos = () => useQuery({ queryKey: ["saccos"], queryFn: saccosApi.list });
 
+// Full SACCO listing for system administrators
+export const useAdminSaccos = () =>
+  useQuery({
+    queryKey: ["saccos", "admin"],
+    queryFn: saccosApi.listAdmin,
+  });
+
 // General fare reports
 export const useFareReports = () =>
   useQuery({
@@ -63,7 +70,7 @@ export const useRouteFareReports = (
       ),
     enabled: !!routeId && !!originStageId && !!destinationStageId,
   });
-  
+
 export const useMyFareReports = () => useQuery({ queryKey: ["fare-reports", "mine"], queryFn: fareReportsApi.mine });
 
 export function useCreateFareReport() {

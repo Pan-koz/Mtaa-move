@@ -4,7 +4,7 @@ import Modal from "../../components/shared/Modal";
 import PageHeader from "../../components/shared/PageHeader";
 import { Empty, ErrorBox, Loading } from "../../components/shared/states";
 import { Field, PasswordField, ServerError, SubmitButton, inputClass } from "../../components/auth/fields";
-import { useCreateSacco, useCreateUser, useSaccos, useUpdateSacco } from "../../hooks/queries";
+import { useCreateSacco, useCreateUser, useAdminSaccos, useUpdateSacco } from "../../hooks/queries";
 import { isKenyanPhone, normalizeKenyanPhone } from "../../lib/phone";
 import type { Sacco } from "../../types/api";
 
@@ -89,7 +89,7 @@ function AdminAccountForm({ sacco, onDone }: { sacco: Sacco; onDone: (email: str
 }
 
 export default function AdminSaccosPage() {
-  const saccos = useSaccos();
+  const saccos = useAdminSaccos();
   const [editing, setEditing] = useState<Sacco | "new" | null>(null);
   const [adminFor, setAdminFor] = useState<Sacco | null>(null);
   const [notice, setNotice] = useState<string | null>(null);

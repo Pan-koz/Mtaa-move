@@ -1,10 +1,10 @@
 import Stat from "../../components/shared/Stat";
 import { useAuth } from "../../context/AuthContext";
-import { useFareReports, useRoutes, useSaccoComplaints, useSaccos } from "../../hooks/queries";
+import { useFareReports, useRoutes, useSaccoComplaints, useAdminSaccos } from "../../hooks/queries";
 
 export default function AdminHome() {
   const { user } = useAuth();
-  const saccos = useSaccos();
+  const saccos = useAdminSaccos();
   const routes = useRoutes();
   const complaints = useSaccoComplaints();
   const reports = useFareReports();
