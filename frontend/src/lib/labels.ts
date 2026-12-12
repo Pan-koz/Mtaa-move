@@ -15,3 +15,11 @@ export const STATUS_LABEL: Record<ComplaintStatus, string> = {
   RESOLVED: "Resolved",
   REJECTED: "Rejected",
 };
+
+import type { VehicleStatus } from "../types/api";
+
+export const VEHICLE_STATUSES: { value: VehicleStatus; label: string }[] = [
+  { value: "ACTIVE", label: "Active" },
+  { value: "INACTIVE", label: "Inactive" },
+  { value: "UNDER_MAINTENANCE", label: "Under maintenance" },
+];

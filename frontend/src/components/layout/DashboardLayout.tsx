@@ -14,7 +14,12 @@ const NAV: Record<UserRole, { to: string; label: string; end?: boolean }[]> = {
     { to: "/passenger/complaints", label: "My complaints", end: true },
     { to: "/routes", label: "Browse routes" },
   ],
-  SACCO_ADMIN: [{ to: "/sacco", label: "Dashboard", end: true }],
+  SACCO_ADMIN: [
+    { to: "/sacco", label: "Dashboard", end: true },
+    { to: "/sacco/vehicles", label: "Vehicles" },
+    { to: "/sacco/drivers", label: "Drivers" },
+    { to: "/sacco/complaints", label: "Complaints" },
+  ],
   SYSTEM_ADMIN: [{ to: "/admin", label: "Dashboard", end: true }],
 };
 

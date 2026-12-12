@@ -21,6 +21,8 @@ export interface Sacco {
   phone?: string | null;
   email?: string | null;
   address?: string | null;
+  /** Present if the API includes the SaccoRoute join rows */
+  routes?: { route: Route }[];
 }
 
 export interface FareReport {
@@ -68,3 +70,44 @@ export interface CreateComplaintInput {
   routeId?: string;
   vehicleId?: string;
 }
+
+export type VehicleStatus = "ACTIVE" | "INACTIVE" | "UNDER_MAINTENANCE";
+
+export interface Vehicle {
+  id: string;
+  plateNumber: string;
+  capacity: number;
+  status: VehicleStatus;
+  saccoId: string;
+  routeId?: string | null;
+  route?: Route | null;
+  driver?: { id: string; fullName: string } | null;
+}
+
+export interface Driver {
+  id: string;
+  fullName: string;
+  phone?: string | null;
+  licenseNumber: string;
+  saccoId: string;
+  vehicleId?: string | null;
+  vehicle?: { id: string; plateNumber: string } | null;
+}
+
+export interface CreateVehicleInput {
+  plateNumber: string;
+  capacity: number;
+  status?: VehicleStatus;
+  saccoId: string;
+  routeId?: string;
+}
+export type UpdateVehicleInput = Partial<Omit<CreateVehicleInput, "saccoId">>;
+
+export interface CreateDriverInput {
+  fullName: string;
+  phone?: string;
+  licenseNumber: string;
+  saccoId: string;
+  vehicleId?: string;
+}
+export type UpdateDriverInput = Partial<Omit<CreateDriverInput, "saccoId">>;
