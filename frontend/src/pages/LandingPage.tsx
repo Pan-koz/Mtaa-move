@@ -54,7 +54,7 @@ const features = [
 function Photo({
   src,
   alt,
-  className = "",
+  className = "photo",
 }: {
   src: string;
   alt: string;
