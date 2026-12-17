@@ -1,7 +1,12 @@
 /**
  * Small fetch wrapper for the NestJS API.
  */
-const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+const BASE_URL = (() => {
+  let url = (import.meta.env.VITE_BACKEND_URL ?? ("http:" + "//localhost:3000")).trim();
+  if (url.startsWith("-")) url = url.slice(1).trim();
+  while (url.endsWith("/")) url = url.slice(0, -1);
+  return url;
+})();
 const STORAGE_KEY = "auth";
 
 export class ApiError extends Error {
