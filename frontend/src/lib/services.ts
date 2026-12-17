@@ -39,6 +39,7 @@ export const routesApi = {
 
 export const saccosApi = {
   list: () => api<Sacco[]>("/saccos/directory"),
+  listAdmin: () => api<Sacco[]>("/saccos"),
   create: (input: CreateSaccoInput) =>
     api<Sacco>("/saccos", { method: "POST", body: input }),
   update: (id: string, input: UpdateSaccoInput) =>
