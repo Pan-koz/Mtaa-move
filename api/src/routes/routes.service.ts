@@ -85,7 +85,9 @@ export class RoutesService {
     try {
       return await this.prisma.stage.create({
         data: {
-          ...dto,
+          name: dto.name,
+          sequence: dto.sequence,
+          description: dto.description,
           routeId,
         },
       });

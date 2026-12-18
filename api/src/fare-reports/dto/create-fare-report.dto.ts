@@ -1,7 +1,6 @@
 import {
   IsNumber,
   IsPositive,
-  IsString,
   IsUUID,
   Max,
 } from 'class-validator';

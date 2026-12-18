@@ -54,7 +54,7 @@ export class AuthService {
       role: user.role,
     });
 
-    const { passwordHash, ...safeUser } = user;
+    const { passwordHash: _passwordHash, ...safeUser } = user;
 
     return {
       message: 'Login successful',
