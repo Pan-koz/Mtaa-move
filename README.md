@@ -14,6 +14,17 @@ MtaaMove is a web-based platform designed to improve access to public transport 
 
 > **Hosting note:** The backend is hosted on Render's free tier and may take some time to respond after periods of inactivity.
 
+## Application Screenshots
+
+### Landing Page
+![MtaaMove landing page](docs/screenshots/landing-page.png)
+
+### Routes and Fare Information
+![MtaaMove routes and fare information](docs/screenshots/routes-and-fares.png)
+
+### System Admin Dashboard
+![MtaaMove system admin dashboard](docs/screenshots/admin-dashboard.png)
+
 ## Project Objectives
 
 - Improve access to public transport route and SACCO information.
